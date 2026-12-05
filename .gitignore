@@ -1,0 +1,41 @@
+# Результаты сборки .NET
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+**/.vs/
+*.user
+*.suo
+
+# Журналы
+*.log
+logs/
+
+# Временные файлы
+*.tmp
+*.temp
+*.bak
+
+# Секреты и локальные настройки
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Локальные базы данных
+*.db
+*.sqlite
+*.sqlite3
+
+# Каталоги сборки
+build/
+dist/
+
+# Зависимости
+packages/
+
+# Системные файлы
+Thumbs.db
+Desktop.ini
+.DS_Store
