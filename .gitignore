@@ -39,3 +39,5 @@ packages/
 Thumbs.db
 Desktop.ini
 .DS_Store
+# Запрет отслеживания тестового журнала
+test.log
