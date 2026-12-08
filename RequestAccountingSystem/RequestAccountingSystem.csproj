@@ -76,5 +76,24 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Core\" />
+    <Folder Include="DataAccess\" />
+    <Folder Include="Docs\Analysis\" />
+    <Folder Include="Docs\Deployment\" />
+    <Folder Include="Docs\Design\" />
+    <Folder Include="Docs\Interfaces\" />
+    <Folder Include="Docs\Testing\" />
+    <Folder Include="Reporting\" />
+    <Folder Include="RequestManagement\" />
+    <Folder Include="Search\" />
+    <Folder Include="Tests\CoreTests\" />
+    <Folder Include="Tests\DataAccessTests\" />
+    <Folder Include="Tests\ReportingTests\" />
+    <Folder Include="Tests\RequestManagementTests\" />
+    <Folder Include="Tests\SearchTests\" />
+    <Folder Include="Tests\UiTests\" />
+    <Folder Include="UI\" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
