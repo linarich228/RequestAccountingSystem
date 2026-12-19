@@ -71,5 +71,32 @@ namespace RequestAccountingSystem.Tests
             Assert.AreEqual(1, result.Count);
             Assert.AreEqual(3, result[0].Id);
         }
+        // Тест 4. Поиск по описанию заявки
+        [TestMethod]
+        public void SearchRequests_ByDescription_ReturnsCorrectRequest()
+        {
+            var result = searchService.SearchRequests("документы");
+
+            Assert.AreEqual(1, result.Count);
+            Assert.AreEqual(2, result[0].Id);
+        }
+
+        // Тест 5. Обработка пустого запроса
+        [TestMethod]
+        public void SearchRequests_EmptyQuery_ReturnsAllRequests()
+        {
+            var result = searchService.SearchRequests("");
+
+            Assert.AreEqual(3, result.Count);
+        }
+
+        // Тест 6. Отсутствие совпадений
+        [TestMethod]
+        public void SearchRequests_NoMatches_ReturnsEmptyList()
+        {
+            var result = searchService.SearchRequests("телевизор");
+
+            Assert.AreEqual(0, result.Count);
+        }
     }
 }
