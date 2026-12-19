@@ -60,6 +60,7 @@
     <Compile Include="Reporting\IReportService.cs" />
     <Compile Include="RequestManagement\IRequestService.cs" />
     <Compile Include="Search\ISearchService.cs" />
+    <Compile Include="Search\SearchService.cs" />
     <Compile Include="UI\IRequestView.cs" />
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
