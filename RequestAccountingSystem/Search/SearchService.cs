@@ -33,10 +33,12 @@ namespace RequestAccountingSystem.Search
             ).ToList();
         }
 
-        // Фильтрация будет реализована на следующем этапе
+        // Фильтрация заявок по статусу
         public List<Request> FilterByStatus(RequestStatus status)
         {
-            throw new NotImplementedException();
+            return requests
+                .Where(r => r.Status == status)
+                .ToList();
         }
     }
 }
