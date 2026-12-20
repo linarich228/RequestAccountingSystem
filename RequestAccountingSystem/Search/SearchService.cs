@@ -52,7 +52,7 @@ namespace RequestAccountingSystem.Search
                 throw new ArgumentOutOfRangeException(nameof(status));
             }
             log("INFO", "Status filter started");
-            var result = requests.FindAll(r => r.Status != status);
+            var result = requests.FindAll(r => r.Status == status);
             log("DEBUG", "Filtered: " + result.Count);
             return result;
         }
