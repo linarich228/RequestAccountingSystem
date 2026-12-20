@@ -73,6 +73,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
     <None Include="Docs\Interfaces\interfaces.md" />
+    <None Include="Docs\Testing\IntegrationProtocol.md" />
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
@@ -90,7 +91,6 @@
     <Folder Include="Docs\Analysis\" />
     <Folder Include="Docs\Deployment\" />
     <Folder Include="Docs\Design\" />
-    <Folder Include="Docs\Testing\" />
     <Folder Include="Tests\CoreTests\" />
     <Folder Include="Tests\DataAccessTests\" />
     <Folder Include="Tests\ReportingTests\" />
