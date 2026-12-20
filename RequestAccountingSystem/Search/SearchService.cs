@@ -38,7 +38,7 @@ namespace RequestAccountingSystem.Search
                 var item = requests[i];
                 bool title = (item.Title ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
                 bool body = item.Description.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
-                if (title && body) result.Add(item);
+                if (title || body) result.Add(item);
             }
             log("DEBUG", "Matches: " + result.Count);
             return result;
