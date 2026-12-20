@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="RequestAccountingSystem.Tests/RequestAccountingSystem.Tests.csproj" Id="6dd98e64-2aee-4bb1-b6b5-2611d6c9986e" />
   <Project Path="RequestAccountingSystem/RequestAccountingSystem.csproj" Id="e27bcac7-71b3-4949-a60b-4833932b68d8" />
 </Solution>
