@@ -46,6 +46,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="LabLog.cs" />
     <Compile Include="Core\Request.cs" />
     <Compile Include="Core\RequestStatus.cs" />
     <Compile Include="DataAccess\IRequestRepository.cs" />

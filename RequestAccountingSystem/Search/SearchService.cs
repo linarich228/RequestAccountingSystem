@@ -1,6 +1,5 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using RequestAccountingSystem.Core;
 
 namespace RequestAccountingSystem.Search
@@ -8,37 +7,54 @@ namespace RequestAccountingSystem.Search
     public class SearchService : ISearchService
     {
         private readonly List<Request> requests;
+        private readonly Action<string,string> log;
 
-        public SearchService(List<Request> requests)
+        public SearchService(List<Request> requests) : this(requests, LabLog.Write) { }
+
+        public SearchService(List<Request> requests, Action<string,string> log)
         {
-            this.requests = requests
-                ?? throw new ArgumentNullException(nameof(requests));
+            this.log = log ?? throw new ArgumentNullException(nameof(log));
+            if (requests == null)
+            {
+                log("ERROR", "Missing collection");
+                throw new ArgumentNullException(nameof(requests));
+            }
+            this.requests = requests;
+            log("DEBUG", "Service ready");
         }
 
-        // Поиск заявок по заголовку и описанию
         public List<Request> SearchRequests(string query)
         {
+            log("INFO", "Search started");
+            var result = new List<Request>();
             if (string.IsNullOrWhiteSpace(query))
             {
-                return requests.ToList();
+                log("WARN", "Empty query: all records");
+                return new List<Request>(requests); ;
             }
-
             query = query.Trim();
-
-            return requests.Where(r =>
-                (r.Title ?? string.Empty).IndexOf(
-                    query, StringComparison.OrdinalIgnoreCase) >= 0 ||
-                (r.Description ?? string.Empty).IndexOf(
-                    query, StringComparison.OrdinalIgnoreCase) >= 0
-            ).ToList();
+            for (int i = 0; i < requests.Count; i++)
+            {
+                var item = requests[i];
+                bool title = (item.Title ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+                bool body = (item.Description ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
+                if (title || body) result.Add(item);
+            }
+            log("DEBUG", "Matches: " + result.Count);
+            return result;
         }
 
-        // Фильтрация заявок по статусу
         public List<Request> FilterByStatus(RequestStatus status)
         {
-            return requests
-                .Where(r => r.Status == status)
-                .ToList();
+            if (!Enum.IsDefined(typeof(RequestStatus), status))
+            {
+                log("ERROR", "Invalid status");
+                throw new ArgumentOutOfRangeException(nameof(status));
+            }
+            log("INFO", "Status filter started");
+            var result = requests.FindAll(r => r.Status == status);
+            log("DEBUG", "Filtered: " + result.Count);
+            return result;
         }
     }
 }
