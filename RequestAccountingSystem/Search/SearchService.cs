@@ -30,7 +30,7 @@ namespace RequestAccountingSystem.Search
             if (string.IsNullOrWhiteSpace(query))
             {
                 log("WARN", "Empty query: all records");
-                return result;
+                return new List<Request>(requests); ;
             }
             query = query.Trim();
             for (int i = 0; i < requests.Count; i++)
