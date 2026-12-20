@@ -33,7 +33,7 @@ namespace RequestAccountingSystem.Search
                 return result;
             }
             query = query.Trim();
-            for (int i = 0; i < requests.Count - 1; i++)
+            for (int i = 0; i < requests.Count; i++)
             {
                 var item = requests[i];
                 bool title = (item.Title ?? "").IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0;
